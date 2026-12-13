@@ -82,6 +82,10 @@ MLX（批量前向）：
 ```bash
 RERANK_PORT=18084 python3 bench/server_mlx.py
 # 需要自定义模型目录时：RERANK_MODEL=/path/to/qwen3-reranker-0.6b-hf
+# 单请求内存上界（都有默认值，一般不用改）：
+#   RERANK_BATCH_TOKENS=32768  单次前向的 token 上限，超出自动切子批
+#   RERANK_BATCH_DOCS=256      单次前向的文档条数上限
+#   RERANK_CACHE_MB=2048       MLX 空闲缓冲缓存上限，设 0 则每次分配后立即回收
 ```
 
 ### 3. 跑基准
@@ -112,11 +116,12 @@ python3 bench/ablations.py --cases data/parity_cases.json \
     --similar data/requests-50.json
 ```
 
-## 复现时容易踩的三点
+## 复现时容易踩的四点
 
 1. **llama.cpp 有 prompt 缓存**。同一个请求原地重发，第二次开始几乎不重新 prefill（实测 0.95 s → 0.76 s）。`bench_throughput.py` 加 `--vary` 每次换一个 query，避免把缓存命中当成性能。
 2. **合成的同质候选只适合测吞吐**。`requests-50.json` 里 50 条内容几乎一样，分数会挤在一个 3×10⁻⁴ 的区间里，任何数值噪声都会改变排名。评价排序质量请用 `parity_cases.json`。
 3. **先预热再计时**。llama.cpp 空闲后的第一个请求要 1.3 s 左右，比稳态高 60%。脚本默认预热 2 次。
+4. **一次大请求能把内存吃光**。MLX 的 free cache 默认等于设备内存上限（本机 243 GiB），不设限时单请求峰值（约 40 MB / 千 token）会永久驻留在进程里，最后被系统换出到 swap。本机实测一个 26 万 token 的请求：旧实现事后常驻 12 GB，且随请求规模继续线性增长；现在按 token 预算切子批并把缓存限制在 2 GiB，同一个请求后常驻 3.8 GB、单请求峰值 2.3 GiB，耗时不变，分数与旧实现完全一致（Spearman 1.0、最大分差 0）。
 
 ## 适合用哪个
 
