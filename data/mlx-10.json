@@ -1,0 +1,20 @@
+{
+  "label": "mlx (10 docs)",
+  "url": "http://127.0.0.1:18084/rerank",
+  "docs": 10,
+  "prompt_tokens": 1930,
+  "concurrency": 1,
+  "runs_s": [
+    0.047,
+    0.0461,
+    0.0469,
+    0.032,
+    0.0281
+  ],
+  "mean_s": 0.04,
+  "min_s": 0.0281,
+  "p50_s": 0.0461,
+  "max_s": 0.047,
+  "per_doc_ms": 4.61,
+  "tokens_per_s": 41903
+}

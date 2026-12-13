@@ -1,0 +1,14 @@
+{
+  "label": "mlx c=4",
+  "url": "http://127.0.0.1:18084/rerank",
+  "docs": 50,
+  "prompt_tokens": 9730,
+  "concurrency": 4,
+  "per_request_s": [
+    0.1122,
+    0.2172,
+    0.323,
+    0.4675
+  ],
+  "wall_s": 0.4679
+}

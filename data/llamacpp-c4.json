@@ -1,0 +1,14 @@
+{
+  "label": "llama.cpp c=4",
+  "url": "http://127.0.0.1:18081/rerank",
+  "docs": 50,
+  "prompt_tokens": 9730,
+  "concurrency": 4,
+  "per_request_s": [
+    1.0143,
+    1.8666,
+    2.8523,
+    3.7168
+  ],
+  "wall_s": 3.7173
+}

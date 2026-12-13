@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- llama.cpp 部署模板：逐条打分，接口稳定，适合当生产基线。
+     改动项：模型路径、端口、（可选）并发槽位。 -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.llama-rerank</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/llama-server</string>
+		<string>-m</string>
+		<string>/Users/you/models/qwen3-reranker-0.6b/qwen3-reranker-0.6b-q8_0.gguf</string>
+		<string>--rerank</string>
+		<string>--pooling</string>
+		<string>rank</string>
+		<string>-c</string>
+		<string>32768</string>
+		<string>-b</string>
+		<string>8192</string>
+		<string>-ub</string>
+		<string>8192</string>
+		<string>-np</string>
+		<string>4</string>
+		<string>--host</string>
+		<string>0.0.0.0</string>
+		<string>--port</string>
+		<string>18081</string>
+		<string>--no-webui</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>StandardOutPath</key>
+	<string>/Users/you/Library/Logs/llama-rerank.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/you/Library/Logs/llama-rerank.err.log</string>
+</dict>
+</plist>

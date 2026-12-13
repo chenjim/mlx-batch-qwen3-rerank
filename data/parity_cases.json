@@ -1,0 +1,39 @@
+{
+  "note": "排序一致性测试集：24 条主题相近但相关度有梯度的技术笔记，8 个查询。文档已做脱敏（去掉真实 IP、主机名），结论不受影响。",
+  "documents": [
+    "在生产机上用 llama.cpp 的 llama-server 部署 Qwen3-Reranker-0.6B，Q8_0 量化，监听 18081 端口，由 LaunchDaemon 常驻。",
+    "实测 50 个候选、约 9300 token 的重排请求耗时 0.8 秒，其中模型前向约 0.76 秒。",
+    "rerank 请求经公网网关绕行会多花 0.35–0.4 秒，把 base_url 换成本地地址是最省事的优化。",
+    "网关里配置了两个 rerank 渠道：主渠道指向本机 llama.cpp，兜底渠道走云服务商的 bge-reranker-v2-m3。",
+    "MLX 是 Apple 的数组计算框架，可以在 M 系列芯片的统一内存上直接跑 bf16 前向。",
+    "用 Python 3.15 建虚拟环境时 torch 还没有对应的 wheel，只能改用 MLX 或降级 Python 版本。",
+    "批量前向把 50 条候选拼成一个 batch，一次矩阵乘就算完，GPU 利用率比逐条打分高得多。",
+    "右侧 padding 配合 causal attention，每个序列的真实 token 不会 attend 到后面的 pad。",
+    "softmax([no, yes]) 与 sigmoid(logit_yes - logit_no) 在数学上完全等价，后者只需要两个权重向量。",
+    "bf16 的尾数是 8 位，数值在 10 附近的间距约 0.06，直接拿 logits 算分数会损失分辨力。",
+    "MLX 的 stream 是线程局部的，在初始化线程里创建的惰性数组拿到别的线程用会报错。",
+    "Qwen3-Reranker 的 chat template 末尾有一段空的 think 块，漏掉它排序结果会明显漂移。",
+    "GGUF 文件里的 tokenizer.chat_template.rerank 可以用 gguf 库读出来，用来校验 prompt 是否逐字节一致。",
+    "sentence_transformers 的 CrossEncoder 也能跑 reranker，但会把整个模型加载进 Python 进程。",
+    "Ollama 基于 llama.cpp，不支持 CrossEncoder 架构，所以不能直接拿来跑 reranker。",
+    "bge-reranker-v2-m3 参数量 568M，中文效果不错，常被用作兜底模型。",
+    "候选数从 100 降到 50，重排耗时从 1.18 秒降到 0.75 秒，代价是召回排序略降。",
+    "并发两个重排请求时第二个会排队，说明单机 GPU 已经被第一个请求吃满。",
+    "把 llama-server 的 -np 从 4 提到 8，compute buffer 翻倍，实测反而更慢。",
+    "llama-bench 测 prefill：512 token 时 25.7k tok/s，2048 token 时 21.1k tok/s。",
+    "重排接口常见两种协议：Jina/Cohere 的 /rerank 和 llama.cpp 的 /v1/rerank，字段基本兼容。",
+    "生产环境的服务用 LaunchDaemon 托管，崩溃后会自动拉起，日志写到 /var/log 下。",
+    "一篇关于向量检索的文章提到，粗召 40 条再重排取 8 条，能在延迟和质量之间取得平衡。",
+    "macOS 上可以用 launchctl 管理常驻进程，plist 里配置 KeepAlive 和 WorkingDirectory。"
+  ],
+  "queries": [
+    "reranker 部署在哪个端口，用什么模型？",
+    "怎么降低重排请求的延迟？",
+    "为什么不能直接用 Ollama 跑 reranker？",
+    "批量前向和逐条打分有什么区别？",
+    "bf16 精度会怎么影响打分？",
+    "Qwen3-Reranker 的 prompt 模板要注意什么？",
+    "并发请求为什么第二个会变慢？",
+    "候选数对重排耗时有多大影响？"
+  ]
+}

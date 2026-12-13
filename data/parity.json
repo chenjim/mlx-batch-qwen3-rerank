@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "queries": 8,
+    "docs": 24,
+    "topk": 5,
+    "mean_spearman": 0.9967,
+    "mean_topk_overlap": 5.0,
+    "mean_a_ms": 583.7,
+    "mean_b_ms": 62.6
+  },
+  "rows": [
+    {
+      "query": "reranker 部署在哪个端口，用什么模型？",
+      "spearman": 1.0,
+      "topk_overlap": 5,
+      "a_ms": 1340.3,
+      "b_ms": 66.1,
+      "max_abs_diff": 0.046353,
+      "a_top": [
+        0,
+        3,
+        13,
+        15,
+        20
+      ],
+      "b_top": [
+        0,
+        3,
+        13,
+        15,
+        20
+      ]
+    },
+    {
+      "query": "怎么降低重排请求的延迟？",
+      "spearman": 0.9957,
+      "topk_overlap": 5,
+      "a_ms": 506.2,
+      "b_ms": 65.2,
+      "max_abs_diff": 0.008201,
+      "a_top": [
+        1,
+        2,
+        16,
+        17,
+        22
+      ],
+      "b_top": [
+        1,
+        2,
+        16,
+        17,
+        22
+      ]
+    },
+    {
+      "query": "为什么不能直接用 Ollama 跑 reranker？",
+      "spearman": 0.9983,
+      "topk_overlap": 5,
+      "a_ms": 472.8,
+      "b_ms": 76.6,
+      "max_abs_diff": 0.04558,
+      "a_top": [
+        0,
+        3,
+        13,
+        14,
+        20
+      ],
+      "b_top": [
+        0,
+        3,
+        13,
+        14,
+        20
+      ]
+    },
+    {
+      "query": "批量前向和逐条打分有什么区别？",
+      "spearman": 0.9983,
+      "topk_overlap": 5,
+      "a_ms": 459.2,
+      "b_ms": 52.7,
+      "max_abs_diff": 0.000441,
+      "a_top": [
+        1,
+        6,
+        8,
+        20,
+        22
+      ],
+      "b_top": [
+        1,
+        6,
+        8,
+        20,
+        22
+      ]
+    },
+    {
+      "query": "bf16 精度会怎么影响打分？",
+      "spearman": 0.9843,
+      "topk_overlap": 5,
+      "a_ms": 500.4,
+      "b_ms": 46.7,
+      "max_abs_diff": 0.021468,
+      "a_top": [
+        1,
+        4,
+        6,
+        9,
+        16
+      ],
+      "b_top": [
+        1,
+        4,
+        6,
+        9,
+        16
+      ]
+    },
+    {
+      "query": "Qwen3-Reranker 的 prompt 模板要注意什么？",
+      "spearman": 0.9991,
+      "topk_overlap": 5,
+      "a_ms": 454.6,
+      "b_ms": 71.1,
+      "max_abs_diff": 0.058704,
+      "a_top": [
+        0,
+        3,
+        11,
+        12,
+        15
+      ],
+      "b_top": [
+        0,
+        3,
+        11,
+        12,
+        15
+      ]
+    },
+    {
+      "query": "并发请求为什么第二个会变慢？",
+      "spearman": 0.9991,
+      "topk_overlap": 5,
+      "a_ms": 479.9,
+      "b_ms": 46.4,
+      "max_abs_diff": 0.005314,
+      "a_top": [
+        1,
+        2,
+        16,
+        17,
+        18
+      ],
+      "b_top": [
+        1,
+        2,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "query": "候选数对重排耗时有多大影响？",
+      "spearman": 0.9991,
+      "topk_overlap": 5,
+      "a_ms": 456.4,
+      "b_ms": 76.2,
+      "max_abs_diff": 0.014996,
+      "a_top": [
+        1,
+        6,
+        16,
+        17,
+        22
+      ],
+      "b_top": [
+        1,
+        6,
+        16,
+        17,
+        22
+      ]
+    }
+  ]
+}

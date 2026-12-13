@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MLX 批量服务部署模板：一次请求一次前向。
+     注意 WorkingDirectory 要指向本仓库（脚本按相对路径找不到 data 也没关系，服务本身不读数据）。 -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.mlx-rerank</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/you/venvs/rerank-mlx/bin/python</string>
+		<string>/Users/you/projects/mlx-batch-qwen3-rerank/bench/server_mlx.py</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/you</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>RERANK_MODEL</key>
+		<string>/Users/you/models/qwen3-reranker-0.6b-hf</string>
+		<key>RERANK_PORT</key>
+		<string>18084</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/you/projects/mlx-batch-qwen3-rerank</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>StandardOutPath</key>
+	<string>/Users/you/Library/Logs/mlx-rerank.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/you/Library/Logs/mlx-rerank.err.log</string>
+</dict>
+</plist>

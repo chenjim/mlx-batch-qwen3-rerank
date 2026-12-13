@@ -1,0 +1,2 @@
+# 只有 MLX 方案需要；llama.cpp 方案用系统的 llama-server
+mlx-lm>=0.32

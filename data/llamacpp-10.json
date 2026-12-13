@@ -1,0 +1,20 @@
+{
+  "label": "llama.cpp (10 docs)",
+  "url": "http://127.0.0.1:18081/rerank",
+  "docs": 10,
+  "prompt_tokens": 1930,
+  "concurrency": 1,
+  "runs_s": [
+    0.2677,
+    1.1498,
+    0.2286,
+    0.1785,
+    0.2219
+  ],
+  "mean_s": 0.4093,
+  "min_s": 0.1785,
+  "p50_s": 0.2286,
+  "max_s": 1.1498,
+  "per_doc_ms": 22.86,
+  "tokens_per_s": 8444
+}
